@@ -1,0 +1,6 @@
+.git
+.gitignore
+.DS_Store
+english-chunks/
+node_modules/
+*.log
