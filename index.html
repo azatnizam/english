@@ -20,13 +20,6 @@
       </header>
 
       <main>
-        <section class="intro" aria-labelledby="pageTitle">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>короткие фразы для живой речи</div>
-          <h1 id="pageTitle">Говори готовыми<br /><em>связками</em></h1>
-          <p>Листай карточки, открывай смысл и отмечай то, что уже уверенно узнаёшь.</p>
-          <div class="stats-line"><span id="totalCount">20 чанков</span><span class="stats-separator">·</span><span>3 группы</span></div>
-        </section>
-
         <nav class="group-nav" id="groupNav" aria-label="Группы чанков"></nav>
 
         <section class="workspace" aria-label="Изучение чанков">
@@ -48,11 +41,6 @@
             </div>
           </div>
 
-          <div class="progress-card">
-            <div class="progress-copy"><span id="progressText">0 из 6 отмечено</span><span id="progressPercent">0%</span></div>
-            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
-          </div>
-
           <div id="cardsView">
             <div class="card-stage" id="cardStage" aria-live="polite"></div>
             <div class="card-controls">
@@ -64,18 +52,10 @@
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"></path></svg>
               </button>
             </div>
-            <button class="know-button" id="knowButton" type="button">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"></path></svg>
-              <span>Знаю этот чанк</span>
-            </button>
             <p class="gesture-hint"><span>↔</span> Свайпай карточку или нажми на неё, чтобы открыть перевод</p>
           </div>
 
           <div id="tableView" hidden>
-            <label class="search-box">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4 4"></path></svg>
-              <input id="searchInput" type="search" placeholder="Найти чанк или перевод" autocomplete="off" />
-            </label>
             <div class="table-wrap" id="tableWrap"></div>
           </div>
         </section>
