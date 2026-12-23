@@ -1,4 +1,4 @@
-const CACHE = 'chunk-lab-v2';
+const CACHE = 'chunk-lab-v3';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './data.js', './manifest.webmanifest'];
 
 self.addEventListener('install', event => {

@@ -50,19 +50,15 @@
     const group = currentGroup();
     const chunk = currentChunk();
     const indexLabel = String(state.cardIndex + 1).padStart(2, '0') + ' / ' + String(group.chunks.length).padStart(2, '0');
-    els.cardStage.innerHTML = '<div class="flashcard' + (state.flipped ? ' is-flipped' : '') + '" style="--card-color:var(--' + group.color + ')" data-index="' + state.cardIndex + '">' +
-      '<button class="card-surface" type="button" aria-label="' + (state.flipped ? 'Скрыть перевод чанка ' : 'Показать перевод чанка ') + esc(chunk.en) + '">' +
-        '<div class="card-face card-front">' +
-          '<div class="card-top"><span>CHUNK ' + indexLabel + '</span><span>нажми на карточку</span></div>' +
-          '<div class="chunk-text" lang="en">' + esc(chunk.en) + '</div>' +
-          '<div class="card-index">' + indexLabel + '</div>' +
-        '</div>' +
-        '<div class="card-face card-back">' +
-          '<div class="card-top"><span>СМЫСЛ · ' + indexLabel + '</span><span>перевод и пример</span></div>' +
-          '<div class="card-back-content"><div class="meaning-label">Перевод</div><div class="meaning">' + esc(chunk.ru) + '</div>' +
-          '<div class="example-label">Пример из жизни</div><p class="example" lang="en">' + esc(chunk.ex) + '</p></div>' +
-          '<div class="card-index">' + indexLabel + '</div>' +
-        '</div>' +
+    els.cardStage.innerHTML = '<div class="flashcard" style="--card-color:var(--' + group.color + ')" data-index="' + state.cardIndex + '">' +
+      '<button class="card-surface ' + (state.flipped ? 'card-back' : 'card-front') + '" type="button" aria-label="' + (state.flipped ? 'Скрыть перевод чанка ' : 'Показать перевод чанка ') + esc(chunk.en) + '">' +
+        (state.flipped
+          ? '<div class="card-top"><span>СМЫСЛ · ' + indexLabel + '</span><span>перевод и пример</span></div>' +
+            '<div class="card-back-content"><div class="meaning-label">Перевод</div><div class="meaning">' + esc(chunk.ru) + '</div>' +
+            '<div class="example-label">Пример из жизни</div><p class="example" lang="en">' + esc(chunk.ex) + '</p></div>'
+          : '<div class="card-top"><span>CHUNK ' + indexLabel + '</span><span>нажми на карточку</span></div>' +
+            '<div class="chunk-text" lang="en">' + esc(chunk.en) + '</div>') +
+        '<div class="card-index">' + indexLabel + '</div>' +
       '</button></div>';
     els.cardPosition.innerHTML = String(state.cardIndex + 1).padStart(2, '0') + ' <span>/ ' + String(group.chunks.length).padStart(2, '0') + '</span>';
   }
